@@ -68,6 +68,26 @@ async function getKufarCars() {
         const gearboxVal = getParam('cars_gearbox');
         const transmission = gearboxVal ? String(gearboxVal).toLowerCase() : null;
 
+        const bodyVal = getParam('cars_type');
+        const bodyType = bodyVal ? String(bodyVal).toLowerCase() : null;
+
+        const driveVal = getParam('cars_drive');
+        const driveType = driveVal ? String(driveVal).toLowerCase() : null;
+
+        const regionVal = getParam('region');
+        const region = regionVal ? String(regionVal) : null;
+
+        const cityVal = getParam('area') || getParam('region');
+        const city = cityVal ? String(cityVal) : null;
+
+        const mileageVal = getParam('mileage');
+        const mileage = mileageVal ? Number(String(mileageVal).replace(/[^\d]/g, '')) : null;
+
+        const conditionVal = getParam('condition');
+        const condition = conditionVal ? String(conditionVal).toLowerCase() : null;
+
+        const isCompany = Boolean(ad.company_ad);
+
         const price = ad.price_usd ? Math.round(Number(ad.price_usd) / 100) : 0;
         const adId = ad.ad_id;
         const adLink = ad.ad_link;
@@ -114,21 +134,27 @@ async function getKufarCars() {
         }
 
         if (brandObj && modelObj) {
-            cars.push({
-                id: `kufar_${adId}`,
-                url: adLink,
-                brandId: brandObj.id,
-                brandName: brandObj.name,
-                modelId: modelObj.id,
-                modelName: modelObj.name,
-                year: year,
-                city: city,
-                price: price,
-                type: 'car',
-                engineType: engineType,
-                engineCapacity: engineCapacity,
-                transmission: transmission
-            });
+                cars.push({
+                    id: `kufar_${adId}`,
+                    url: adLink,
+                    brandId: brandObj.id,
+                    brandName: brandObj.name,
+                    modelId: modelObj.id,
+                    modelName: modelObj.name,
+                    year: year,
+                    city: city,
+                    price: price,
+                    type: 'car',
+                    engineType: engineType,
+                    engineCapacity: engineCapacity,
+                    transmission: transmission,
+                    bodyType: bodyType,
+                    driveType: driveType,
+                    region: region,
+                    mileage: mileage,
+                    condition: condition,
+                    isCompany: isCompany
+                });
         }
     }
 

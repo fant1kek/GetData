@@ -22,6 +22,8 @@ async function getNewCarsAndMoto() {
             const data = allAdverts.map(advert => {
                 const props = advert.properties || [];
                 const getVal = (name) => props.find(p => p.name === name)?.value;
+                const getSlug = (name) => props.find(p => p.name === name)?.valueSlug;
+
                 return {
                     id: `av_${advert.id}`,
                     url: advert.publicUrl,
@@ -33,11 +35,17 @@ async function getNewCarsAndMoto() {
                     generationName: getVal("generation"),
                     year: advert.metadata?.year,
                     city: advert.locationName,
+                    region: advert.regionName || advert.locationName,
                     price: advert.price?.usd?.amount,
                     type: 'car',
                     engineType: getVal("engine_type"),
                     engineCapacity: getVal("engine_capacity"),
-                    transmission: getVal("transmission_type")
+                    transmission: getVal("transmission_type"),
+                    bodyType: (getSlug("body_type") || getVal("body_type") || "").toLowerCase(),
+                    driveType: (getSlug("drive_type") || getVal("drive_type") || "").toLowerCase(),
+                    mileage: advert.mileage ? Number(advert.mileage) : (getVal("mileage") ? Number(String(getVal("mileage")).replace(/[^\d]/g, '')) : null),
+                    condition: (getSlug("condition") || getVal("condition") || "").toLowerCase(),
+                    isCompany: Boolean(advert.seller?.type === 'company' || advert.company_ad || advert.isCompany)
                 };
             });
             await updateDataCars(data);
