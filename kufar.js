@@ -88,7 +88,21 @@ async function getKufarCars() {
 
         const isCompany = Boolean(ad.company_ad);
 
-        const price = ad.price_usd ? Math.round(Number(ad.price_usd) / 100) : 0;
+        const calculator = ad.calculator || [];
+        const getCalcPrice = (curr) => {
+            const item = calculator.find(c => c.currency === curr);
+            if (item && item.price != null) {
+                return Math.round(Number(item.price) / 100);
+            }
+            return null;
+        };
+
+        const usd = getCalcPrice('USD') ?? (ad.price_usd ? Math.round(Number(ad.price_usd) / 100) : null);
+        const byn = getCalcPrice('BYN') ?? (ad.price_byn ? Math.round(Number(ad.price_byn) / 100) : null);
+        const eur = getCalcPrice('EUR');
+        const rub = getCalcPrice('RUB');
+
+        const price = usd || 0;
         const adId = ad.ad_id;
         const adLink = ad.ad_link;
 
@@ -144,6 +158,12 @@ async function getKufarCars() {
                     year: year,
                     city: city,
                     price: price,
+                    prices: {
+                        usd: usd,
+                        byn: byn,
+                        eur: eur,
+                        rub: rub
+                    },
                     type: 'car',
                     engineType: engineType,
                     engineCapacity: engineCapacity,

@@ -37,6 +37,12 @@ async function getNewCarsAndMoto() {
                     city: advert.locationName,
                     region: advert.regionName || advert.locationName,
                     price: advert.price?.usd?.amount,
+                    prices: {
+                        usd: advert.price?.usd?.amount,
+                        byn: advert.price?.byn?.amount,
+                        eur: advert.price?.eur?.amount,
+                        rub: advert.price?.rub?.amount
+                    },
                     type: 'car',
                     engineType: getVal("engine_type"),
                     engineCapacity: getVal("engine_capacity"),
@@ -86,6 +92,12 @@ async function getNewCarsAndMoto() {
                     year: advert.year,
                     city: advert.locationName,
                     price: advert.price?.usd?.amount,
+                    prices: {
+                        usd: advert.price?.usd?.amount,
+                        byn: advert.price?.byn?.amount,
+                        eur: advert.price?.eur?.amount,
+                        rub: advert.price?.rub?.amount
+                    },
                     type: 'moto',
                     engineType: getVal("engine_type"),
                     engineCapacity: getVal("engine_capacity"),
