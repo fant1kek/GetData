@@ -21,3 +21,12 @@ logs
 .DS_Store
 dist/
 build/
+
+# Kilo Code / AI agents artifacts
+.kilocode/
+.kilo/
+.kilocoderules
+.roo/
+.roomodes
+*.bak
+*.tmp
