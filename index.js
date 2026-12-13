@@ -1,6 +1,7 @@
 const { getData } = require('./getData');
 const { updateDataCars } = require('./db/updateDataCars');
 const { updateDataMoto } = require('./db/updateDataMoto');
+const { getKufarCars } = require('./kufar');
 
 async function getNewCarsAndMoto() {
     try {
@@ -22,7 +23,7 @@ async function getNewCarsAndMoto() {
                 const props = advert.properties || [];
                 const getVal = (name) => props.find(p => p.name === name)?.value;
                 return {
-                    id: advert.id,
+                    id: `av_${advert.id}`,
                     url: advert.publicUrl,
                     brandId: advert.metadata?.brandId,
                     brandName: advert.metadata?.brandSlug,
@@ -41,10 +42,20 @@ async function getNewCarsAndMoto() {
             });
             await updateDataCars(data);
         } else {
-            console.log("Новых объявлений не найдено или API вернул пустой результат");
+            console.log("Новых объявлений av.by не найдено или API вернул пустой результат");
         }
     } catch (error) {
-        console.error("Ошибка в основном цикле:", error);
+        console.error("Ошибка в основном цикле av.by авто:", error);
+    }
+
+    try {
+        const kufarData = await getKufarCars();
+        if (kufarData && kufarData.length > 0) {
+            await updateDataCars(kufarData);
+            console.log(`Успешно обработано и сохранено объявлений Kufar: ${kufarData.length}`);
+        }
+    } catch (error) {
+        console.error("Ошибка при получении Kufar авто:", error);
     }
 
     try {
@@ -58,7 +69,7 @@ async function getNewCarsAndMoto() {
                 const getVal = (name) => props.find(p => p.name === name)?.value;
 
                 return {
-                    id: advert.id,
+                    id: `moto_av_${advert.id}`,
                     url: advert.publicUrl,
                     brandId: advert.metadata?.brandId,
                     brandName: getVal("brand"),
@@ -74,10 +85,10 @@ async function getNewCarsAndMoto() {
             });
             await updateDataMoto(data);
         } else {
-            console.log("Новых объявлений не найдено или API вернул пустой результат");
+            console.log("Новых объявлений мото не найдено или API вернул пустой результат");
         }
     } catch (error) {
-        console.error("Ошибка в основном цикле:", error);
+        console.error("Ошибка в основном цикле мото:", error);
     }
 }
 
