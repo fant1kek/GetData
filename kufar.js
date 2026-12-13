@@ -55,31 +55,6 @@ async function getKufarCars() {
         const cityVal = getParam('area') || getParam('region');
         const city = cityVal ? String(cityVal) : null;
 
-        const engineTypeVal = getParam('cars_engine');
-        const engineType = engineTypeVal ? String(engineTypeVal).toLowerCase() : null;
-
-        const capacityVal = getParam('cars_capacity');
-        let engineCapacity = null;
-        if (capacityVal) {
-            const clean = String(capacityVal).replace(/[^\d,\.]/g, '').replace('.', ',');
-            if (clean) engineCapacity = clean;
-        }
-
-        const gearboxVal = getParam('cars_gearbox');
-        const transmission = gearboxVal ? String(gearboxVal).toLowerCase() : null;
-
-        const bodyVal = getParam('cars_type');
-        const bodyType = bodyVal ? String(bodyVal).toLowerCase() : null;
-
-        const driveVal = getParam('cars_drive');
-        const driveType = driveVal ? String(driveVal).toLowerCase() : null;
-
-        const regionVal = getParam('region');
-        const region = regionVal ? String(regionVal) : null;
-
-        const cityVal = getParam('area') || getParam('region');
-        const city = cityVal ? String(cityVal) : null;
-
         const mileageVal = getParam('mileage');
         const mileage = mileageVal ? Number(String(mileageVal).replace(/[^\d]/g, '')) : null;
 
