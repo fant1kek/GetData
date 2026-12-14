@@ -61,6 +61,24 @@ async function getKufarCars() {
         const conditionVal = getParam('condition');
         const condition = conditionVal ? String(conditionVal).toLowerCase() : null;
 
+        const engineTypeVal = getParam('cars_engine');
+        const engineType = engineTypeVal ? String(engineTypeVal).toLowerCase() : null;
+
+        const engineCapacityVal = getParam('engine_capacity');
+        const engineCapacity = engineCapacityVal ? Number(engineCapacityVal) / 1000 : null;
+
+        const transmissionVal = getParam('transmission');
+        const transmission = transmissionVal ? String(transmissionVal).toLowerCase() : null;
+
+        const bodyTypeVal = getParam('body_type');
+        const bodyType = bodyTypeVal ? String(bodyTypeVal).toLowerCase() : null;
+
+        const driveTypeVal = getParam('drive_type');
+        const driveType = driveTypeVal ? String(driveTypeVal).toLowerCase() : null;
+
+        const regionVal = getParam('region');
+        const region = regionVal ? String(regionVal) : null;
+
         const isCompany = Boolean(ad.company_ad);
 
         const calculator = ad.calculator || [];
